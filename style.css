@@ -1,0 +1,351 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #fdecef;
+  text-align: center;
+  color: #8b1d3d;
+}
+
+/* Screens */
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Button */
+button {
+  background: #d6336c;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Balloons */
+.balloons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.balloon {
+  position: relative;
+  width: 70px;
+  height: 90px;
+  margin: 15px;
+  cursor: pointer;
+
+  /* Balloon shape */
+  border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%;
+
+  /* Balloon color + shine */
+  background: radial-gradient(
+    circle at 30% 30%,
+    #ffd1dc,
+    #ff6f91 60%,
+    #ff4d79 100%
+  );
+
+  animation: float 3s ease-in-out infinite;
+
+}
+
+.balloon::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 8px;
+  background: #ff4d79;
+  border-radius: 0 0 50% 50%;
+}
+.balloon {
+  position: relative;
+}
+.balloon .string {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 2px;
+  height: 100px;
+  transform: translateX(-50%);
+pointer-events: none;
+  animation: stringSwing 3.5s ease-in-out infinite;
+}
+.balloon .string span {
+  display: block;
+  width: 100%;
+  height: 18px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 20px;
+  transform-origin: top center;
+}
+.balloon .string span:nth-child(1) {
+  animation: stringWave1 3.5s ease-in-out infinite;
+}
+
+.balloon .string span:nth-child(2) {
+  animation: stringWave2 3.5s ease-in-out infinite;
+}
+
+.balloon .string span:nth-child(3) {
+  animation: stringWave3 3.5s ease-in-out infinite;
+}
+
+.balloon .string span:nth-child(4) {
+  animation: stringWave4 3.5s ease-in-out infinite;
+}
+
+@keyframes stringWave1 {
+  0%,100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes stringWave2 {
+  0%,100% { transform: rotate(-10deg); }
+  50% { transform: rotate(10deg); }
+}
+
+@keyframes stringWave3 {
+  0%,100% { transform: rotate(-14deg); }
+  50% { transform: rotate(14deg); }
+}
+
+@keyframes stringWave4 {
+  0%,100% { transform: rotate(-18deg); }
+  50% { transform: rotate(18deg); }
+}
+
+.balloon:nth-child(1)::before { animation-duration: 3.8s; }
+.balloon:nth-child(2)::before { animation-duration: 3.2s; }
+.balloon:nth-child(3)::before { animation-duration: 3.6s; }
+.balloon:nth-child(4)::before { animation-duration: 3.1s; }
+.balloon:nth-child(5)::before { animation-duration: 3.9s; }
+
+@keyframes float {
+  0%   { transform: translateY(0) rotate(-2deg); }
+  50%  { transform: translateY(-18px) rotate(2deg); }
+  100% { transform: translateY(0) rotate(-2deg); }
+}
+@keyframes stringSwing {
+  0%   { transform: translateX(-50%) rotate(-6deg); }
+  50%  { transform: translateX(-50%) rotate(6deg); }
+  100% { transform: translateX(-50%) rotate(-6deg); }
+}
+.balloon:nth-child(odd)::before {
+  animation-duration: 3.5s;
+}
+
+.balloon:nth-child(even)::before {
+  animation-duration: 2.8s;
+}
+
+/* Popup */
+.popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  pointer-events: none;
+}
+
+.popup.active {
+  display: flex;
+  pointer-events: auto;
+}
+
+.popup .card {
+  background: white;
+  width: 90%;
+  max-width: 320px;
+  max-height: 80vh;
+  padding: 15px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeScaleIn 0.4s ease forwards;
+}
+
+@keyframes fadeScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.popup img {
+  width: 100%;
+  max-height: 45vh;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+#popupText {
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.close {
+  align-self: flex-end;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Final message */
+.final-text {
+  line-height: 1.8;
+  font-size: 16px;
+  max-width: 520px;
+  margin: 20px auto;
+}
+
+/* Hearts */
+#hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  bottom: -20px;
+  width: 14px;
+  height: 14px;
+  background: var(--heart-color, rgba(255,105,135,0.7));
+  transform: rotate(45deg);
+  animation: floatUp 6s linear forwards;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -7px;
+  left: 0;
+}
+
+.heart::after {
+  left: -7px;
+  top: 0;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(45deg);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  100% {
+    transform: translateY(-110vh) rotate(45deg);
+    opacity: 0;
+  }
+}
+.balloon.pop {
+  animation: burst 0.4s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes burst {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  60% {
+    transform: scale(1.3);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+#roses {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.rose {
+  position: absolute;
+  top: -40px;
+  font-size: 24px;
+  animation: roseFall 6s linear forwards;
+}
+
+@keyframes roseFall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.confetti-heart {
+  position: absolute;
+  top: -20px;
+  font-size: 18px;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}

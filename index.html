@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Valentine’s Day, Shivani ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="hearts"></div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- INTRO SCREEN -->
+<section id="intro" class="screen active">
+  <h1>Happy Valentine’s Day, Shivani ✨</h1>
+  <p>I’ve prepared something special for you 💕</p>
+  <button onclick="startMagic()">Start the Magic ✨</button>
+</section>
+
+<!-- BALLOON SCREEN -->
+<section id="balloonScreen" class="screen">
+  <h2>Pop the balloons, Shivani! 🎈</h2>
+  <p id="counter">5 surprises remaining</p>
+
+<div class="balloons">
+
+  <div class="balloon" onclick="popBalloon(0)">
+    <svg class="string" viewBox="0 0 10 120" preserveAspectRatio="none">
+      <path d="M5 0 C 2 30, 8 60, 5 90 C 2 110, 8 130, 5 150"
+            fill="none" stroke="#444" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <div class="balloon" onclick="popBalloon(1)">
+    <svg class="string" viewBox="0 0 10 120" preserveAspectRatio="none">
+      <path d="M5 0 C 8 30, 2 60, 5 90 C 8 110, 2 130, 5 150"
+            fill="none" stroke="#444" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <div class="balloon" onclick="popBalloon(2)">
+    <svg class="string" viewBox="0 0 10 120" preserveAspectRatio="none">
+      <path d="M5 0 C 3 30, 7 60, 5 90 C 3 110, 7 130, 5 150"
+            fill="none" stroke="#444" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <div class="balloon" onclick="popBalloon(3)">
+    <svg class="string" viewBox="0 0 10 120" preserveAspectRatio="none">
+      <path d="M5 0 C 7 30, 3 60, 5 90 C 7 110, 3 130, 5 150"
+            fill="none" stroke="#444" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <div class="balloon" onclick="popBalloon(4)">
+    <svg class="string" viewBox="0 0 10 120" preserveAspectRatio="none">
+      <path d="M5 0 C 4 30, 6 60, 5 90 C 4 110, 6 130, 5 150"
+            fill="none" stroke="#444" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+</div>
+
+
+</section>
+
+<!-- POPUP CARD -->
+<div id="popup" class="popup">
+  <div class="card">
+    <span class="close" onclick="closePopup()">×</span>
+    <img id="popupImg" src="" alt="Memory">
+    <p id="popupText"></p>
+  </div>
+</div>
+
+<!-- FINAL MESSAGE -->
+<section id="final" class="screen">
+  <h1>Happy Valentine’s Day, Shivani ✨</h1>
+  <p class="final-text">
+    Shivani,<br>
+Merii Jaaan❤️<br>
+I Love You!<br>
+Jaldi se biwi bnana h ab tumhe, Jaldi se sath sath rehna hai ki tujhe saamne se hasta hua dekh pau , saamne se smile krta hua dekh pau, tu pareshan ho to tujhe gale lga ke tujhe shaant krke teri tension bhulwa ke tujhe pyaar yaad dilau 
+<br>
+  Mai lucky hu ki tumne mujhe pyaar kiya<br>
+  Thank you mujhe pyaar krne ke liye ❤️
+  </p>
+  <p class="love">I love you — Humesha 💗</p>
+</section>
+
+<script src="script.js" defer></script>
+<span class="close" onclick="closePopup()">×</span>
+
+
+</body>
+</html>
